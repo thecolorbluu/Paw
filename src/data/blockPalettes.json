@@ -402,8 +402,5 @@
       "sound_play_at_seconds_until_done",
       "sound_getSoundVolume"
     ]
-  },
-  "MistWarp": [
-
-  ]
+  }
 }
