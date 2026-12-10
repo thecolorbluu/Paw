@@ -1,0 +1,91 @@
+{
+  "ChatGPT": [
+    "chat",
+    "openai",
+    "codex",
+    "gpt"
+  ],
+  "Claude": [
+    "claude",
+    "anthropic"
+  ],
+  "Gemini": [
+    "gemini",
+    "google",
+    "jules",
+    "antigravity"
+  ],
+  "Grok": [
+    "grok",
+    "xai",
+    "x.ai"
+  ],
+  "GitHubCopilot": [
+    "copilot"
+  ],
+  "Cursor": [
+    "cursor"
+  ],
+  "Windsurf": [
+    "windsurf",
+    "codeium"
+  ],
+  "Replit": [
+    "replit"
+  ],
+  "Devin": [
+    "devin",
+    "cognition"
+  ],
+  "DeepSeek": [
+    "deepseek"
+  ],
+  "Qwen": [
+    "qwen",
+    "tongyi"
+  ],
+  "Mistral": [
+    "mistral",
+    "le chat"
+  ],
+  "Perplexity": [
+    "perplexity"
+  ],
+  "MetaAI": [
+    "meta",
+    "llama"
+  ],
+  "Cohere": [
+    "cohere",
+    "command"
+  ],
+  "Lovable": [
+    "lovable"
+  ],
+  "Bolt": [
+    "bolt.new",
+    "stackblitz"
+  ],
+  "V0": [
+    "v0",
+    "vercel"
+  ],
+  "Base44": [
+    "base44"
+  ],
+  "Aider": [
+    "aider"
+  ],
+  "Cline": [
+    "cline"
+  ],
+  "Continue": [
+    "continue"
+  ],
+  "OpenHands": [
+    "openhands"
+  ],
+  "Kiro": [
+    "kiro"
+  ]
+}

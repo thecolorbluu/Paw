@@ -1,0 +1,45 @@
+{
+  "sprites": {
+    "rotationStyle": {
+      "forStage": false,
+      "type": "equals",
+      "values": ["all around", "left-right", "don't rotate"]
+    },
+    "visible": {
+      "forStage": false,
+      "type": "equals",
+      "values": [true, false]
+    },
+    "name": {
+      "forStage": true,
+      "type": "equals",
+      "values": ["Stage"]
+    },
+    "videoState": {
+      "forStage": true,
+      "type": "equals",
+      "values": ["on", "off"]
+    },
+    "layerOrder": {
+      "forStage": true,
+      "type": "equals",
+      "values": [0]
+    }
+  },
+  "json": {
+    "meta": {
+      "type": "includes",
+      "values": ["semver", "vm", "agent"]
+    }
+  },
+  "monitors": {
+    "params": {
+      "type": "includes",
+      "values": ["VARIABLE"]
+    },
+    "visible": {
+      "type": "equals",
+      "values": [true, false]
+    }
+  }
+}

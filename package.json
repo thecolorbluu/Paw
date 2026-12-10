@@ -1,0 +1,13 @@
+{
+  "name": "paw",
+  "version": "1.0.0",
+  "description": "Scan a Scratch or Scratch mod's project data for flaws",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "scan": "node src/index.js"
+  },
+  "dependencies": {
+    "yauzl": "^3.4.0"
+  }
+}
