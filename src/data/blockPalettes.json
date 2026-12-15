@@ -101,6 +101,7 @@
       "motion_pointtowards_menu",
       "motion_glidesecstoxy",
       "motion_glideto",
+      "motion_glideto_menu",
       "motion_ifonedgebounce",
       "motion_setrotationstyle",
       "motion_changexby",
@@ -164,6 +165,7 @@
       "sensing_answer",
       "sensing_username",
       "sensing_userid",
+      "sensing_online",
       "sensing_of_object_menu",
       "sensing_keyoptions",
 
