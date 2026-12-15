@@ -86,6 +86,7 @@
       "looks_goforwardbackwardlayers",
       "looks_size",
       "looks_costume",
+      "looks_backdrops",
       "looks_costumenumbername",
       "looks_backdropnumbername",
 
@@ -97,6 +98,7 @@
       "motion_turnleft",
       "motion_pointindirection",
       "motion_pointtowards",
+      "motion_pointtowards_menu",
       "motion_glidesecstoxy",
       "motion_glideto",
       "motion_ifonedgebounce",
@@ -145,6 +147,7 @@
       "sensing_touchingcolormenu",
       "sensing_coloristouchingcolor",
       "sensing_distanceto",
+      "sensing_distancetomenu",
       "sensing_timer",
       "sensing_resettimer",
       "sensing_of",
@@ -162,6 +165,7 @@
       "sensing_username",
       "sensing_userid",
       "sensing_of_object_menu",
+      "sensing_keyoptions",
 
       "sound_play",
       "sound_playuntildone",
