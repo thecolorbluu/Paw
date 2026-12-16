@@ -14,7 +14,7 @@ function identifyJSON(json) {
   }
 
   return [
-    {"platform": projectPlatform, "agent": projectAgent},
+    {"platform": projectPlatform, "agent": projectAgent || "No agent provided."},
     metaFlags
   ];
 }
