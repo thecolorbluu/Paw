@@ -6,7 +6,9 @@
   "main": "index.js",
   "scripts": {
     "scan": "node src/index.js",
-    "view": "node src/debug/explorer.js"
+    "view": "node src/utils/explorer.js",
+    "pools": "node src/utils/pools.js",
+    "help": "node src/utils/help.js"
   },
   "dependencies": {
     "yauzl": "^3.4.0"
