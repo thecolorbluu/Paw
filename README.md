@@ -29,10 +29,10 @@ Upon using `scan` from the package, the project's JSON and files will be checked
 Paw's reports are structured like so:
 ```
 --- FLAGS ---
-Variable 'Score' has a UID that does not contain exactly 20 characters
+File 'bcf454acf82e4504149f7ffe07081dbc.svg' has an invalid MD5 hash
 -------------
 1 flag
 Project platform: Scratch (assumed) || URL: https://scratch.mit.edu/
-Project agent: No agent provided
+Project agent: No agent provided.
 ```
-The flag in this example means the `Score` variable's ID does not follow Scratch (or the detected mod's) variable ID assignment rules, making it impossible.
+The flag in this example means the given costume svg file's name as an md5 hash doesn't match the file contents, which shouldn't happen.

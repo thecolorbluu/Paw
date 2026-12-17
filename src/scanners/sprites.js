@@ -49,6 +49,8 @@ function scanSprites(json, meta, files) {
   const sprites = json.targets.filter(target => !target.isStage);
 
   json.targets.forEach(sprite => {
+    console.log(`Checking sprite '${sprite.name}'`);
+
     Object.keys(expectedSpriteValues).forEach(value => {
       const type = identifyType(sprite[value]);
       const typeShouldBe = expectedSpriteValues[value];
@@ -56,7 +58,7 @@ function scanSprites(json, meta, files) {
       if (type !== typeShouldBe) flags.push(`Data type mismatch in sprite '${sprite.name}' with '${value}' (type is ${type} but should be ${typeShouldBe})`);
     });
 
-    if (sprite.isStage && !sprite.name === "Stage") flags.push("Stage isn't named 'Stage'");
+    if (sprite.isStage && sprite.name !== "Stage") flags.push("Stage isn't named 'Stage'");
 
     const variableFlags = scanVariables(sprite);
     if (variableFlags.length) {
@@ -72,7 +74,16 @@ function scanSprites(json, meta, files) {
   });
   flags.push(...matchFlags);
 
-  return flags;
+  return [
+    flags,
+    json.targets.length,
+    json.targets.reduce((sum, sprite) =>
+      Object.keys(sprite.blocks ?? {}).length +
+      Object.keys(sprite.variables ?? {}).length +
+      Object.keys(sprite.costumes ?? {}).length +
+      sum, 0
+    )
+  ];
 }
 
 export default scanSprites;
