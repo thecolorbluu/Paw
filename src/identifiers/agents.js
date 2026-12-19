@@ -14,6 +14,14 @@ function identifyJSON(json) {
     projectPlatform = { name: json.meta.agent, url: "Unknown (this should've been provided by a real JSON builder)" };
   }
 
+  // it's the same thing over again
+  knownScratchModsAndAlsoScratch.forEach(platform => {
+    if (projectAgent.toLowerCase().includes(platform) && projectAgent.toLowerCase() !== platform) {
+      metaFlags.push(makeFlag("high", "meta", `Agent is a known mod (${json.meta.agent}), instead of Platform containing the mod`));
+      projectPlatform = { name: json.meta.agent, url: "Unknown (this should've been provided by a real JSON builder)" };
+    }
+  });
+
   return [
     {"platform": projectPlatform, "agent": projectAgent || "No agent provided."},
     metaFlags
