@@ -9,7 +9,7 @@ function identifyJSON(json) {
   const projectAgent = json.meta.agent;
 
   const knownScratchModsAndAlsoScratch = Object.keys(blockPalettes).map(palette => palette.toLowerCase());
-  if (knownScratchModsAndAlsoScratch.includes(projectAgent) && !json.meta.platform) {
+  if (knownScratchModsAndAlsoScratch.includes(projectAgent.toLowerCase()) && !json.meta.platform) {
     metaFlags.push(makeFlag("high", "meta", `Agent is a known mod (${json.meta.agent}), instead of Platform containing the mod`));
     projectPlatform = { name: json.meta.agent, url: "Unknown (this should've been provided by a real JSON builder)" };
   }
