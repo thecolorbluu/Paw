@@ -30,7 +30,7 @@ function scanBlocks(sprite, mod) {
     if (blockHasOpcode && !validBlockPalettes.includes(opcode) && validBlockCategories.includes(opcode.split("_")[0])) {
       // if it doesn't exist as an opcode or category, it could be an extension block, so take the safe route and ignore it
       // but if it doesn't exist yet its category does exist, it's not a real block (or the blockPalettes.json file is outdated; please update!)
-      flags.push(makeFlag("low", "block", `Block '${opcode}' doesn't exist in Scratch or the detected mod palette`));
+      flags.push(makeFlag("low", "block", `'${opcode}' doesn't exist in Scratch or the detected mod palette`));
     }
   });
 

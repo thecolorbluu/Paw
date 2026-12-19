@@ -14,7 +14,7 @@ function scanCostumes(sprite, files) {
   files.forEach(file => {
     if (file.name.endsWith("project.json")) return;
     if (!validateHash(file.name, file.content)) {
-      flags.push(makeFlag("high", "file", `File '${file.name}' has an invalid MD5 hash`));
+      flags.push(makeFlag("high", "file", `'${file.name}' has an invalid MD5 hash`));
     }
   });
 

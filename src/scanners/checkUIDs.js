@@ -58,7 +58,7 @@ function scanUIDs(UIDPool, poolOverride) {
           orderDifference < 1000 ? "low"
           : orderDifference < 5000 ? "medium"
           : "high",
-          "uid", `UID '${currentUID[0]}' proceeds UID '${lastUID[0]}' skipping ${orderDifference > 10000 ? "more than 10000" : orderDifference} generations`
+          "uid", `'${currentUID[0]}' proceeds UID '${lastUID[0]}' skipping ${orderDifference > 10000 ? "more than 10000" : orderDifference} generations`
         ));
       }
     }

@@ -40,7 +40,7 @@ function compareTypes(sprite, matchArray) {
     const values = conditions.values;
     const isValue = sprite[key];
     if (!values.some(value => value === isValue)) {
-      flags.push(makeFlag("medium", "sprite", `Sprite '${sprite.name}' has value ${key} which has an impossible value`));
+      flags.push(makeFlag("medium", "sprite", `'${sprite.name}' has value ${key} which has an impossible value`));
     }
   });
   return flags;
