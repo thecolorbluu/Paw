@@ -1,7 +1,9 @@
 import scanSprites from "./scanners/sprites.js";
 import { getAllUIDs, scanUIDs } from "./scanners/checkUIDs.js";
+import { listFlags } from "./utils/flag.js";
 import identifyJSON from "./identifiers/agents.js";
 import openProject from "./extract.js";
+import { time } from "discord.js";
 
 const inPath = process.argv[2];
 if (!inPath) {
@@ -31,16 +33,16 @@ flags.push(...spriteFlags, ...metaFlags, ...UIDFlags);
 
 const afterScanTime = Date.now();
 let timeToScan = afterScanTime - beforeScanTime;
-timeToScan = new Intl.DurationFormat("en", {style: "digital"})
+timeToScan = new Intl.DurationFormat("en", {style: "short"})
   .format({
-    hours: Math.floor(timeToScan / 3600000),
     minutes: Math.floor(timeToScan / 60000) % 60,
-    seconds: Math.floor(timeToScan / 1000) % 60
+    seconds: Math.floor(timeToScan / 1000) % 60,
+    milliseconds: timeToScan % 1000
   });
 
 console.log(
   flags.length
-    ? "\n--- FLAGS ---\n" + flags.join("\n") + "\n-------------\n" + `${flags.length} flag${flags.length > 1 ? "s" : ""}`
+    ? "\n--- FLAGS ---\n" + listFlags(flags) + "\n-------------\n" + `${flags.length} flag${flags.length > 1 ? "s" : ""}`
     : "\nNo flags were found."
 );
 

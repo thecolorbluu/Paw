@@ -1,11 +1,12 @@
 import UIDs from "../data/uids.json" with { type: "json" };
+import { makeFlag } from "../utils/flag.js";
 
 function scanVariables(sprite) {
   const flags = [];
   let defaultVariableUsed = false;
 
   const variables = sprite.variables;
-  if (!variables) return [`Sprite '${sprite.name}' does not contain variables value.`];
+  if (!variables) return [makeFlag("high", "sprite", `Sprite '${sprite.name}' does not contain variables value.`)];
   Object.entries(variables).forEach(variable => {
     let [id, [name, value]] = variable;
 
@@ -16,11 +17,11 @@ function scanVariables(sprite) {
       if (!defaultVariableUsed) {
         return defaultVariableUsed = true;
       } else {
-        flags.push(`Variable '${name}' reuses the default 'my variable' variable's UID`);
+        flags.push(makeFlag("high", "uid", `Variable '${name}' reuses the default 'my variable' variable's UID`));
       }
     }
     if (id.split("").some(char => !UIDs.variables.includes(char))) {
-      flags.push(`Variable '${name}' contains invalid characters in its UID`);
+      flags.push(makeFlag("medium", "uid", `Variable '${name}' contains invalid characters in its UID`));
     }
   });
 

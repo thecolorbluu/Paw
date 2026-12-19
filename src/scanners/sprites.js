@@ -1,6 +1,7 @@
 import scanVariables from "./variables.js";
 import scanBlocks from "./blocks.js";
 import scanCostumes from "./costumes.js";
+import { makeFlag } from "../utils/flag.js";
 import matches from "../data/valueMatches.json" with { type: "json" }; // values that, if present, can only be or must contain whatever is given in this JSON
 
 const { sprites } = matches;
@@ -38,7 +39,9 @@ function compareTypes(sprite, matchArray) {
   Object.entries(matchArray).forEach(([key, conditions]) => {
     const values = conditions.values;
     const isValue = sprite[key];
-    if (!values.some(value => value === isValue)) flags.push(`Sprite '${sprite.name}' has value ${key} which has an impossible value`);
+    if (!values.some(value => value === isValue)) {
+      flags.push(makeFlag("medium", "sprite", `Sprite '${sprite.name}' has value ${key} which has an impossible value`));
+    }
   });
   return flags;
 }
@@ -55,7 +58,9 @@ function scanSprites(json, meta, files) {
       const type = identifyType(sprite[value]);
       const typeShouldBe = expectedSpriteValues[value];
 
-      if (type !== typeShouldBe) flags.push(`Data type mismatch in sprite '${sprite.name}' with '${value}' (type is ${type} but should be ${typeShouldBe})`);
+      if (type !== typeShouldBe) {
+        flags.push(makeFlag("medium", "sprite", `Data type mismatch in sprite '${sprite.name}' with '${value}' (type is ${type} but should be ${typeShouldBe})`));
+      }
     });
 
     if (sprite.isStage && sprite.name !== "Stage") flags.push("Stage isn't named 'Stage'");

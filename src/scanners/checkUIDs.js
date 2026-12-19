@@ -1,4 +1,5 @@
 import UIDs from "../data/uids.json" with { type: "json" };
+import { makeFlag } from "../utils/flag.js";
 
 function getUIDGenerationOrder(UID, pool) {
   const base = pool.length;
@@ -37,7 +38,7 @@ function scanUIDs(UIDPool, poolOverride) {
     .filter(UID => UID !== "`jEk@4|i[#Fk?(8x)AV.-my variable");
 
   let validPools = poolOverride ? [[poolOverride, UIDs[poolOverride]]] : identifyUIDPool(UIDPool, UIDs);
-  if (!validPools?.length) return [["Couldn't find a valid UID pool for project UIDs; skipping UID checks."], null];
+  if (!validPools?.length) return [[makeFlag("err", "uid", "Couldn't find a valid UID pool for project UIDs; skipping UID checks.")], null];
   const poolData = {};
 
   validPools.forEach(validPool => {
@@ -53,7 +54,12 @@ function scanUIDs(UIDPool, poolOverride) {
       const orderDifference = currentUID[1] - lastUID[1] - 1;
 
       if (orderDifference > 500) { // sometimes there's small gaps, and AI will name the IDs something stupid that skips like trillions of generations so be nice
-        poolFlags.push(`UID '${currentUID[0]}' proceeds UID '${lastUID[0]}' skipping ${orderDifference > 10000 ? "more than 10000" : orderDifference} generations`);
+        poolFlags.push(makeFlag(
+          orderDifference < 1000 ? "low"
+          : orderDifference < 5000 ? "medium"
+          : "high",
+          "uid", `UID '${currentUID[0]}' proceeds UID '${lastUID[0]}' skipping ${orderDifference > 10000 ? "more than 10000" : orderDifference} generations`
+        ));
       }
     }
     poolData[validPool[0]] = poolFlags;
