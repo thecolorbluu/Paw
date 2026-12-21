@@ -53,8 +53,6 @@ function scanSprites(json, meta, files) {
   const sprites = json.targets.filter(target => !target.isStage);
 
   json.targets.forEach(sprite => {
-    console.log(`Checking sprite '${sprite.name}'`);
-
     Object.keys(expectedSpriteValues).forEach(value => {
       const type = identifyType(sprite[value]);
       const typeShouldBe = expectedSpriteValues[value];

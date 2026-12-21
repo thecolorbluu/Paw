@@ -31,8 +31,6 @@ function identifyUIDPool(UIDs, pools) {
 }
 
 function scanUIDs(UIDPool, poolOverride) {
-  console.log("Checking UIDs");
-
   UIDPool = UIDPool // remove scratch variables (if it's purely scratch this should leave an empty array, so no checks)
     .filter(UID => UID.length !== 20)
     .filter(UID => UID !== "`jEk@4|i[#Fk?(8x)AV.-my variable");

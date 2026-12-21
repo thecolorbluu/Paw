@@ -11,4 +11,5 @@ List of flags:
 npm run scan ...
 pool=UIDPool                            Overrides automatic UID pool detection to use a specific UID pool.
 verbose                                 Logs additional information such as time to scan, UID pool used, count of things scanned.
+silent                                  Disables all console logs. Function still returns data.
 `);
