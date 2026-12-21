@@ -1,12 +1,4 @@
-import { createHash } from "node:crypto";
 import { makeFlag } from "../utils/flag.js";
-
-function validateHash(filename, content) {
-  const validMd5 = createHash("md5").update(content).digest("hex");
-  const expectedMd5 = filename.split("/").pop().split(".")[0];
-
-  return expectedMd5 === validMd5;
-}
 
 function scanSounds(sprite, files) {
   const flags = [];
