@@ -21,7 +21,10 @@ function scanCostumes(sprite, files) {
   const fileNames = files.map(file => file.name);
   sprite.costumes.forEach(costume => {
     if (!fileNames.includes(costume.md5ext)) {
-      flags.push(makeFlag("high", "file", `Costume '${costume.name}' under sprite '${sprite.name}' doesn't match to an existing costume file`));
+      flags.push(makeFlag("high", ["costume", "file"], `'${costume.name}' under sprite '${sprite.name}' doesn't match to an existing costume file`));
+    }
+    if (!costume.md5ext.endsWith(costume.dataFormat)) {
+      flags.push(makeFlag("high", ["costume", "file"], `'${costume.md5ext}' under sprite '${sprite.name}' doesn't have the same data format given (${costume.dataFormat})`))
     }
   });
 

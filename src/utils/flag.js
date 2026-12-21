@@ -12,11 +12,13 @@ function makeFlag(severity, types, reason) {
 
   for (const type of Array.isArray(types) ? types : [types]) {
     switch (type) {
-      case "file": typeCodes.push('\x1b[1;38;2;255;182;255mFILE\x1b[0m'); break;
-      case "uid": typeCodes.push('\x1b[1;38;2;152;255;204mUID\x1b[0m'); break;
-      case "sprite": typeCodes.push('\x1b[1;38;2;255;165;0mSPRITE\x1b[0m'); break;
-      case "meta": typeCodes.push('\x1b[1;38;2;137;207;240mMETA\x1b[0m'); break;
-      case "block": typeCodes.push('\x1b[1;38;2;186;85;211mBLOCK\x1b[0m'); break;
+      case "file": typeCodes.push('\x1b[1;38;2;255;102;26mFILE\x1b[0m'); break;
+      case "uid": typeCodes.push('\x1b[1;38;2;15;189;140mUID\x1b[0m'); break;
+      case "sprite": typeCodes.push('\x1b[1;38;2;255;191;0mSPRITE\x1b[0m'); break;
+      case "meta": typeCodes.push('\x1b[1;38;2;89;192;89mMETA\x1b[0m'); break;
+      case "block": typeCodes.push('\x1b[1;38;2;76;151;255mBLOCK\x1b[0m'); break;
+      case "sound": typeCodes.push('\x1b[1;38;2;207;99;207mSOUND\x1b[0m'); break;
+      case "costume": typeCodes.push('\x1b[1;38;2;153;102;255mCOSTUME\x1b[0m'); break;
     }
   }
 

@@ -1,6 +1,7 @@
 import scanVariables from "./variables.js";
 import scanBlocks from "./blocks.js";
 import scanCostumes from "./costumes.js";
+import scanSounds from "./sounds.js";
 import { makeFlag } from "../utils/flag.js";
 import matches from "../data/valueMatches.json" with { type: "json" }; // values that, if present, can only be or must contain whatever is given in this JSON
 
@@ -76,6 +77,7 @@ function scanSprites(json, meta, files) {
     matchFlags.push(...compareTypes(sprite, spriteMatches));
     flags.push(...scanBlocks(sprite, meta.platform?.name));
     flags.push(...scanCostumes(sprite, files));
+    flags.push(...scanSounds(sprite, files));
   });
   flags.push(...matchFlags);
 
