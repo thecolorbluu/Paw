@@ -38,10 +38,10 @@ async function scanProject(path, flags) {
 
     console.log(`Project platform: ${meta.platform.name} || URL: ${meta.platform.url}`);
     console.log(`Project agent: ${meta.agent}`);
+    console.log(`Scan time: ${timeToScan}`);
 
     if (hasFlag("verbose", flags)[0]) {
-      console.log('\n' + `Scan time: ${timeToScan}`);
-      console.log(`Scanned project: ${path.split("/").at(-1).replace(/\..+$/, "")}`);
+      console.log('\n' + `Scanned project: ${path.split("/").at(-1).replace(/\..+$/, "")}`);
       console.log(`Used UID pool: ${usedPool}`);
       console.log(`Scanned ${spritesScanned} sprites`);
       console.log(`Scanned ${spriteAssetsScanned} total sprite assets`);
