@@ -2,7 +2,7 @@ import blockPalettes from "../data/blockPalettes.json" with { type: "json" };
 import UIDs from "../data/uids.json" with { type: "json" };
 import { makeFlag } from "../utils/flag.js";
 
-function scanBlocks(sprite, mod) {
+function scanBlocks(sprite, mod, extensions) {
   const flags = [];
 
   if (!sprite.blocks) return [`Sprite '${sprite.name}' does not contain blocks value.`];
@@ -25,12 +25,14 @@ function scanBlocks(sprite, mod) {
     // if project.json detects a mod, also include its palette in addition to vanilla Scratch blocks
     // if there's no palette for that mod only include default blocks
     const validBlockPalettes = [...blockPalettes.Scratch.opcodes, ...blockPalettes[mod]?.opcodes ?? []];
-    const validBlockCategories = [...blockPalettes.Scratch.categories, ...blockPalettes[mod]?.categories ?? []];
+    const validBlockCategories = [...blockPalettes.Scratch.categories, ...blockPalettes[mod]?.categories ?? [], ...extensions];
     
     if (blockHasOpcode && !validBlockPalettes.includes(opcode) && validBlockCategories.includes(opcode.split("_")[0])) {
-      // if it doesn't exist as an opcode or category, it could be an extension block, so take the safe route and ignore it
-      // but if it doesn't exist yet its category does exist, it's not a real block (or the blockPalettes.json file is outdated; please update!)
-      flags.push(makeFlag("low", "block", `'${opcode}' doesn't exist in Scratch or the detected mod palette`));
+      // specially ignore extension blocks; we have no idea what it contains! it's an extension!
+      if (extensions.includes(opcode.split("_")[0])) return;
+
+      // if it doesn't exist, yet its category does exist, it's not a real block (or the blockPalettes.json file is outdated; please update!)
+      flags.push(makeFlag("medium", "block", `'${opcode}' doesn't exist in Scratch, the detected mod palette, or any extensions`));
     }
   });
 

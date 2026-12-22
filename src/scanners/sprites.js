@@ -73,7 +73,7 @@ function scanSprites(json, meta, files) {
   const matchFlags = compareTypes(stage, stageMatches);
   sprites.forEach((sprite) => {
     matchFlags.push(...compareTypes(sprite, spriteMatches));
-    flags.push(...scanBlocks(sprite, meta.platform?.name));
+    flags.push(...scanBlocks(sprite, meta.platform?.name, json.extensions));
     flags.push(...scanCostumes(sprite, files));
     flags.push(...scanSounds(sprite, files));
   });
