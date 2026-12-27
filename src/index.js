@@ -7,4 +7,4 @@ if (!inPath) {
 }
 const scanFlags = process.argv.slice(3).flatMap(flag => flag.split("="));
 
-scanProject(inPath, scanFlags);
+await scanProject(inPath, scanFlags);

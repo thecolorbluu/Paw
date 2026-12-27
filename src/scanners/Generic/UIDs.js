@@ -1,5 +1,5 @@
-import UIDs from "../data/uids.json" with { type: "json" };
-import { makeFlag } from "../utils/flag.js";
+import UIDs from "../../data/uids.json" with { type: "json" };
+import { makeFlag } from "../../utils/flag.js";
 
 function getUIDGenerationOrder(UID, pool) {
   const base = pool.length;
@@ -30,8 +30,15 @@ function identifyUIDPool(UIDs, pools) {
   return validPools.sort((a, b) => a[1].length - b[1].length);
 }
 
-function scanUIDs(UIDPool, poolOverride) {
-  UIDPool = UIDPool // remove scratch variables (if it's purely scratch this should leave an empty array, so no checks)
+function getAllUIDs(json) {
+  const ProjectUIDs = [];
+
+  json.targets.forEach(sprite => ProjectUIDs.push(...Object.keys(sprite.variables), ...Object.keys(sprite.blocks)));
+  return ProjectUIDs;
+}
+
+export default function scan(projectJSON, poolOverride) {
+  const UIDPool = getAllUIDs(projectJSON) // remove scratch variables (if it's purely scratch this should leave an empty array, so no checks)
     .filter(UID => UID.length !== 20)
     .filter(UID => UID !== "`jEk@4|i[#Fk?(8x)AV.-my variable");
 
@@ -66,12 +73,3 @@ function scanUIDs(UIDPool, poolOverride) {
   const bestPool = Object.entries(poolData).sort((a, b) => a[1].length - b[1].length).at(0).reverse();
   return bestPool;
 }
-
-function getAllUIDs(json) {
-  const ProjectUIDs = [];
-
-  json.targets.forEach(sprite => ProjectUIDs.push(...Object.keys(sprite.variables), ...Object.keys(sprite.blocks)));
-  return ProjectUIDs;
-}
-
-export { scanUIDs, getAllUIDs };

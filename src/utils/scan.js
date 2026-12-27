@@ -1,24 +1,45 @@
-import scanSprites from "../scanners/sprites.js";
-import { getAllUIDs, scanUIDs } from "../scanners/checkUIDs.js";
-import { listFlags } from "./flag.js";
+import { listFlags, makeFlag } from "./flag.js";
 import identifyJSON from "../identifiers/agents.js";
-import openProject from "../extract.js";
+import { openProject, getMods } from "../extract.js";
+import getScanners from "../scanners/getScanners.js";
 
 function hasFlag(flag, flags) {
   return [flags.includes(flag), flags.indexOf(flag)];
 }
 
-async function scanProject(path, flags) {
+export default async function scanProject(path, flags) {
   const beforeScanTime = Date.now();
+
+  let [overrideMod, modOverride] = hasFlag("mod", flags);
+  if (overrideMod) modOverride = flags[modOverride + 1];
+  modOverride = modOverride ? modOverride : meta.platform?.name;
 
   const [ projectJSON, projectFiles ] = await openProject(path);
   const [ usingPool, poolToUse ] = hasFlag("pool", flags);
 
-  const projectFlags = [];
   const [meta, metaFlags] = identifyJSON(projectJSON);
-  const [spriteFlags, spritesScanned, spriteAssetsScanned] = scanSprites(projectJSON, meta, projectFiles);
-  const [UIDFlags, usedPool] = scanUIDs(getAllUIDs(projectJSON), usingPool ? scanFlags[poolToUse + 1] : undefined);
-  projectFlags.push(...spriteFlags, ...metaFlags, ...UIDFlags);
+  const projectFlags = [];
+  const projectMod = getMods().includes(modOverride)
+    ? modOverride
+    : getMods().includes(meta.platform.name)
+      ? meta.platform.name
+      : "Generic";
+  const scanFunctions = await getScanners(projectMod);
+
+  const [spriteFlags, spritesScanned, spriteAssetsScanned] = scanFunctions.Sprites(projectJSON, meta, projectFiles);
+  const [UIDFlags, usedPool] = scanFunctions.UIDs(projectJSON, usingPool ? scanFlags[poolToUse + 1] : undefined);
+  const blockFlags = scanFunctions.Blocks(projectJSON, projectMod);
+  projectFlags.push(...metaFlags, ...spriteFlags, ...UIDFlags, ...blockFlags);
+
+  Object.keys(scanFunctions).forEach(scan => {
+    if (scan === "Sprites" || scan === "UIDs" || scan === "Blocks") return;
+    try {
+      projectFlags.push(...scanFunctions[scan](projectJSON, projectFiles));
+    } catch (err) {
+      console.log(err);
+      projectFlags.push(makeFlag("err", "file", `Failed to run scanner for '${scan}' for an unknown reason`));
+    }
+  });
 
   const afterScanTime = Date.now();
   const scanTimeDiff = afterScanTime - beforeScanTime;
@@ -43,6 +64,7 @@ async function scanProject(path, flags) {
     if (hasFlag("verbose", flags)[0]) {
       console.log('\n' + `Scanned project: ${path.split("/").at(-1).replace(/\..+$/, "")}`);
       console.log(`Used UID pool: ${usedPool}`);
+      console.log(`Used mod checks: ${projectMod}`);
       console.log(`Scanned ${spritesScanned} sprites`);
       console.log(`Scanned ${spriteAssetsScanned} total sprite assets`);
     }
@@ -51,13 +73,14 @@ async function scanProject(path, flags) {
   return {
     flags: projectFlags,
     count: projectFlags.length,
-    sprites: spritesScanned,
-    assets: spriteAssetsScanned,
     platform: meta.platform.name,
     url: meta.platform.url,
     agent: meta.platform.agent,
-    time: scanTimeDiff
+    time: scanTimeDiff,
+
+    usedPool: usedPool,
+    projectMod: projectMod,
+    sprites: spritesScanned,
+    assets: spriteAssetsScanned
   }
 }
-
-export default scanProject;

@@ -74,4 +74,8 @@ async function openProject(inPath) {
   return [ projectJSON, projectFiles ];
 }
 
-export default openProject;
+function getMods() {
+  return fs.readdirSync('./src/scanners').filter(file => fs.statSync(`./src/scanners/${file}`).isDirectory());
+}
+
+export { openProject, getMods };
