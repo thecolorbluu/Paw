@@ -17,7 +17,14 @@ export default async function scanProject(path, flags) {
   const [ projectJSON, projectFiles ] = await openProject(path);
   const [ usingPool, poolToUse ] = hasFlag("pool", flags);
 
-  const [meta, metaFlags] = identifyJSON(projectJSON);
+  const [meta, metaFlags] = (() => {
+    try {
+      return identifyJSON(projectJSON);
+    } catch (err) {
+      console.log(err);
+      return [{agent: "Unknown", platform: {name: "Unknown", url: "Unknown"}}, [makeFlag("err", "meta", "Failed to get project meta for an unknown reason")]]
+    }
+  })();
   const projectFlags = [];
   const projectMod = getMods().includes(modOverride)
     ? modOverride
